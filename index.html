@@ -3,581 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Coffee & Tea Solutions | Free Installation & Maintenance</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
-            color: white;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo::before {
-            content: "☕";
-            font-size: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-
-        nav a:hover {
-            color: #FFA726;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, rgba(107, 68, 35, 0.9), rgba(62, 39, 35, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234E342E" width="1200" height="600"/><circle fill="%236B4423" cx="200" cy="150" r="100" opacity="0.3"/><circle fill="%236B4423" cx="800" cy="400" r="150" opacity="0.2"/></svg>');
-            background-size: cover;
-            background-position: center;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            padding: 2rem;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: #FFA726;
-            color: white;
-            padding: 1rem 2.5rem;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(255, 167, 38, 0.4);
-        }
-
-        .cta-button:hover {
-            background: #FF9800;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(255, 167, 38, 0.6);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 5rem 2rem;
-            background: #f5f5f5;
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #3E2723;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            animation: fadeIn 1s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .feature-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card h3 {
-            color: #6B4423;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        /* How It Works */
-        .how-it-works {
-            padding: 5rem 2rem;
-            background: white;
-        }
-
-        .how-it-works h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #3E2723;
-        }
-
-        .steps {
-            display: flex;
-            justify-content: space-around;
-            max-width: 1200px;
-            margin: 0 auto;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .step {
-            flex: 1;
-            min-width: 250px;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #6B4423, #FFA726);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin: 0 auto 1rem;
-            box-shadow: 0 4px 15px rgba(107, 68, 35, 0.3);
-        }
-
-        .step h3 {
-            color: #6B4423;
-            margin-bottom: 1rem;
-        }
-
-        /* Benefits Section */
-        .benefits {
-            padding: 5rem 2rem;
-            background: linear-gradient(135deg, #6B4423, #3E2723);
-            color: white;
-        }
-
-        .benefits h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-        }
-
-        .benefits-list {
-            max-width: 800px;
-            margin: 0 auto;
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .benefit-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.5rem;
-            background: rgba(255,255,255,0.1);
-            border-radius: 10px;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s;
-        }
-
-        .benefit-item:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateX(10px);
-        }
-
-        .benefit-icon {
-            font-size: 2rem;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 5rem 2rem;
-            background: #f5f5f5;
-        }
-
-        .contact h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #3E2723;
-        }
-
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            padding: 3rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: #6B4423;
-        }
-
-        .contact-form button {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, #6B4423, #FFA726);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .contact-form button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(107, 68, 35, 0.4);
-        }
-
-        /* Footer */
-        footer {
-            background: #3E2723;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        /* Floating Animation */
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        .floating {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-            }
-
-            nav ul {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .steps {
-                flex-direction: column;
-            }
-        }
-    </style>
+    <title>Alkhair Solutions - Premium Coffee & Tea Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">Alkhair Solutions</div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#benefits">Benefits</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>Alkhair Solutions</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
 
+    <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="floating">Premium Coffee & Tea Machines</h1>
-            <p>FREE Installation • FREE Maintenance • Zero Upfront Cost</p>
-            <a href="#contact" class="cta-button">Get Started Today</a>
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title fade-in">Premium Coffee & Tea Solutions</h1>
+                <p class="hero-subtitle fade-in-delay">Experience excellence with our state-of-the-art machines and premium supplies</p>
+                <div class="hero-buttons fade-in-delay-2">
+                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                    <a href="#services" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
         </div>
     </section>
 
-    <section id="features" class="features">
-        <h2>Why Choose Us?</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🔧</div>
-                <h3>Free Installation</h3>
-                <p>Professional setup at your location with no installation charges. We handle everything!</p>
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">We provide complete solutions with zero upfront costs</p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🛠️</div>
-                <h3>Free Maintenance</h3>
-                <p>Regular maintenance and repairs at zero cost. Your machine always stays in perfect condition.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">☕</div>
-                <h3>Premium Supplies</h3>
-                <p>We provide high-quality coffee powder, tea powder, and cups. Just enjoy the perfect brew!</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">💰</div>
-                <h3>No Hidden Costs</h3>
-                <p>Pay only for what you consume. Transparent pricing with no surprises or hidden fees.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>Quick Setup</h3>
-                <p>Get your machine installed and running within 24-48 hours of confirmation.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🏆</div>
-                <h3>Premium Quality</h3>
-                <p>State-of-the-art machines that deliver consistent, barista-quality beverages every time.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="how-it-works" class="how-it-works">
-        <h2>How It Works</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-number">1</div>
-                <h3>Contact Us</h3>
-                <p>Reach out to us through our contact form or call us directly.</p>
-            </div>
-            <div class="step">
-                <div class="step-number">2</div>
-                <h3>Free Installation</h3>
-                <p>We install the machine at your location completely free of charge.</p>
-            </div>
-            <div class="step">
-                <div class="step-number">3</div>
-                <h3>Supply Delivery</h3>
-                <p>We regularly supply coffee powder, tea powder, and cups as needed.</p>
-            </div>
-            <div class="step">
-                <div class="step-number">4</div>
-                <h3>Enjoy & Pay</h3>
-                <p>Enjoy unlimited beverages and pay only for the supplies you use!</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="benefits" class="benefits">
-        <h2>Our Business Model Benefits</h2>
-        <div class="benefits-list">
-            <div class="benefit-item">
-                <span class="benefit-icon">✅</span>
-                <div>
-                    <h3>Zero Capital Investment</h3>
-                    <p>No need to purchase expensive coffee machines</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/coffee-machine.jpg" alt="Coffee Machine">
+                    </div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3>Free Installation</h3>
+                    <p>Professional installation of our premium machines at no cost to you. We handle everything from setup to configuration.</p>
                 </div>
-            </div>
-            <div class="benefit-item">
-                <span class="benefit-icon">✅</span>
-                <div>
-                    <h3>No Maintenance Hassles</h3>
-                    <p>We handle all repairs and maintenance free of charge</p>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+                    <h3>Free Maintenance</h3>
+                    <p>Ongoing maintenance and support included at no additional charge. Your machines stay in perfect working condition.</p>
                 </div>
-            </div>
-            <div class="benefit-item">
-                <span class="benefit-icon">✅</span>
-                <div>
-                    <h3>Premium Quality Guaranteed</h3>
-                    <p>High-quality supplies ensure the best taste every time</p>
-                </div>
-            </div>
-            <div class="benefit-item">
-                <span class="benefit-icon">✅</span>
-                <div>
-                    <h3>Flexible & Scalable</h3>
-                    <p>Perfect for offices, hotels, restaurants, and cafés of any size</p>
-                </div>
-            </div>
-            <div class="benefit-item">
-                <span class="benefit-icon">✅</span>
-                <div>
-                    <h3>Regular Supply Management</h3>
-                    <p>Never run out - we monitor and replenish supplies proactively</p>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3>Premium Supplies</h3>
+                    <p>High-quality coffee powder, tea powder, and cups delivered regularly to keep your business running smoothly.</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Products</h2>
+                <p class="section-subtitle">Premium quality supplies for your business</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image coffee-bg" style="background-image: url('images/coffee-powder.jpg');">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Coffee Powder</h3>
+                        <p>Premium quality coffee powder sourced from the finest beans. Rich, aromatic, and perfect for your customers.</p>
+                        <ul class="product-features">
+                            <li>Premium Quality</li>
+                            <li>Regular Supply</li>
+                            <li>Competitive Pricing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image tea-bg" style="background-image: url('images/tea-powder.jpg');">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Tea Powder</h3>
+                        <p>High-grade tea powder that delivers exceptional flavor and aroma. Perfect for any tea service.</p>
+                        <ul class="product-features">
+                            <li>Premium Quality</li>
+                            <li>Regular Supply</li>
+                            <li>Competitive Pricing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image cups-bg" style="background-image: url('images/cups.jpg');">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Cups & Disposables</h3>
+                        <p>Eco-friendly and premium quality cups and disposable items. Durable and professional appearance.</p>
+                        <ul class="product-features">
+                            <li>Eco-Friendly Options</li>
+                            <li>Premium Quality</li>
+                            <li>Bulk Supply Available</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section class="business-model">
+        <div class="container">
+            <div class="model-content">
+                <div class="model-text">
+                    <h2>How It Works</h2>
+                    <div class="model-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Get Your Machine</h3>
+                                <p>We provide premium coffee and tea machines with free installation and maintenance.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>We Supply Everything</h3>
+                                <p>Regular delivery of coffee powder, tea powder, and cups to keep you running.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>You Focus on Business</h3>
+                                <p>No upfront costs, no maintenance worries. Just focus on serving your customers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Alkhair Solutions</h2>
+                    <p>Alkhair Solutions is a leading provider of premium coffee and tea solutions for businesses. We understand that starting and running a beverage service can be challenging, which is why we've created a business model that removes all barriers.</p>
+                    <p>Our commitment is to provide you with state-of-the-art machines at no upfront cost, free installation, and ongoing maintenance. We make our profit through supplying you with high-quality coffee powder, tea powder, and cups - ensuring you always have what you need to serve your customers.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>100%</h3>
+                            <p>Free Installation</p>
+                        </div>
+                        <div class="stat">
+                            <h3>24/7</h3>
+                            <p>Support Available</p>
+                        </div>
+                        <div class="stat">
+                            <h3>Premium</h3>
+                            <p>Quality Products</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
     <section id="contact" class="contact">
-        <h2>Get Your Machine Today</h2>
-        <div class="contact-content">
-            <form class="contact-form" onsubmit="handleSubmit(event)">
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <input type="tel" placeholder="Your Phone" required>
-                <input type="text" placeholder="Business Name">
-                <textarea rows="5" placeholder="Tell us about your requirements..." required></textarea>
-                <button type="submit">Request Free Installation</button>
-            </form>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Ready to get started? Contact us today!</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Your Business Address<br>City, Country</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+123 456 7890</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@alkhairsolutions.com</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Your Phone" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2024 Alkhair Solutions. All rights reserved.</p>
-        <p>Delivering excellence, one cup at a time ☕</p>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alkhair Solutions</h3>
+                    <p>Premium coffee and tea solutions for your business. Free installation, free maintenance, premium supplies.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li>Free Installation</li>
+                        <li>Free Maintenance</li>
+                        <li>Premium Supplies</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@alkhairsolutions.com</p>
+                    <p>Phone: +123 456 7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alkhair Solutions. All rights reserved.</p>
+            </div>
+        </div>
     </footer>
 
-    <script>
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Form submission
-        function handleSubmit(event) {
-            event.preventDefault();
-            alert('Thank you for your interest! We will contact you shortly to schedule your free installation.');
-            event.target.reset();
-        }
-
-        // Animate elements on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.feature-card, .step, .benefit-item').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
-
-        // Header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(62, 39, 35, 0.95)';
-                header.style.backdropFilter = 'blur(10px)';
-            } else {
-                header.style.background = 'linear-gradient(135deg, #6B4423 0%, #3E2723 100%)';
-                header.style.backdropFilter = 'none';
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
+
